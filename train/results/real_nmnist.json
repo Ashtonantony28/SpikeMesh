@@ -1,0 +1,133 @@
+{
+ "args": {
+  "hidden": "256",
+  "real": "nmnist",
+  "T": 24,
+  "d": 2.0,
+  "thr": 0.1,
+  "leak": "2",
+  "reset": "0",
+  "refrac": "0",
+  "vmin": "-1",
+  "init_std": 0.15,
+  "slope": 5.0,
+  "epochs": 15,
+  "float_epochs": 3,
+  "bs": 128,
+  "lr": 0.005,
+  "count_gain": 0.3,
+  "mem_weight": 0.5,
+  "limit": null,
+  "test_limit": null,
+  "val": 5000,
+  "max_minutes": 120.0,
+  "seed": 0,
+  "threads": 4,
+  "out": "runs/real_nmnist"
+ },
+ "test_float": 0.9584,
+ "test_int": 0.9572,
+ "test_rates": [
+  0.20217970460653306,
+  0.15271083265542984
+ ],
+ "best_val_int": 0.9616,
+ "train_minutes": 13.360410737991334,
+ "thetas": [
+  97,
+  79
+ ],
+ "epochs": [
+  {
+   "epoch": 0,
+   "quant": false,
+   "val_float": 0.8794,
+   "val_int": 0.8778
+  },
+  {
+   "epoch": 1,
+   "quant": false,
+   "val_float": 0.9162,
+   "val_int": 0.9158
+  },
+  {
+   "epoch": 2,
+   "quant": false,
+   "val_float": 0.9236,
+   "val_int": 0.9244
+  },
+  {
+   "epoch": 3,
+   "quant": true,
+   "val_float": 0.942,
+   "val_int": 0.9428
+  },
+  {
+   "epoch": 4,
+   "quant": true,
+   "val_float": 0.9386,
+   "val_int": 0.9364
+  },
+  {
+   "epoch": 5,
+   "quant": true,
+   "val_float": 0.947,
+   "val_int": 0.9454
+  },
+  {
+   "epoch": 6,
+   "quant": true,
+   "val_float": 0.9526,
+   "val_int": 0.9526
+  },
+  {
+   "epoch": 7,
+   "quant": true,
+   "val_float": 0.9534,
+   "val_int": 0.9506
+  },
+  {
+   "epoch": 8,
+   "quant": true,
+   "val_float": 0.9532,
+   "val_int": 0.9542
+  },
+  {
+   "epoch": 9,
+   "quant": true,
+   "val_float": 0.9584,
+   "val_int": 0.957
+  },
+  {
+   "epoch": 10,
+   "quant": true,
+   "val_float": 0.957,
+   "val_int": 0.9552
+  },
+  {
+   "epoch": 11,
+   "quant": true,
+   "val_float": 0.96,
+   "val_int": 0.9616
+  },
+  {
+   "epoch": 12,
+   "quant": true,
+   "val_float": 0.9602,
+   "val_int": 0.96
+  },
+  {
+   "epoch": 13,
+   "quant": true,
+   "val_float": 0.9614,
+   "val_int": 0.9596
+  },
+  {
+   "epoch": 14,
+   "quant": true,
+   "val_float": 0.9606,
+   "val_int": 0.96
+  }
+ ],
+ "note": "Real N-MNIST via tonic (60k train shuffled seed 0, 5k val, 10k test), 34x34 binned to 16x16, T=24. CPU, 4 threads."
+}
