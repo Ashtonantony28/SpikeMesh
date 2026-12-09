@@ -98,6 +98,28 @@ For reference, a non-spiking float MLP (256·24 → 256 → 10) on the same
 rasters gets 97.8 %, so the SNN is within ~0.4 pp of what the input encoding allows.
 The float/int gap is ~0, as expected after QAT.
 
+## Results (real N-MNIST, tonic, binned 34×34 → 16×16, T = 24, 10 000 test samples)
+
+Same network and recipe as f2 above (256→256→10, count CE + 0.5 membrane CE, 15 epochs:
+3 float + 12 QAT, lr 5e-3). Training set shuffled once with seed 0 before the 55 000 / 5 000
+train/validation split (tonic stores samples grouped by class). CPU, 4 threads, 13.4 min.
+
+| Data | Float test | **Int test** | Gap | Thetas | Rates (hidden / output) |
+|---|---|---|---|---|---|
+| Real N-MNIST | 95.84 % | **95.72 %** | +0.12 pp | 97 / 79 | 0.20 / 0.15 |
+| Emulated N-MNIST (f2, for comparison) | 97.43 % | 97.46 % | −0.03 pp | 87 / 97 | 0.19 / 0.14 |
+
+Command: `python -m train.train --real nmnist --epochs 15 --float-epochs 3 --lr 5e-3 --leak 2
+--count-gain 0.3 --mem-weight 0.5 --threads 4 --out runs/real_nmnist` (summary in
+`train/results/real_nmnist.json`). A first run stopped by a 40-minute wall-clock budget after 13
+of 15 epochs selected the same validation-best checkpoint and gave the same test numbers.
+
+Real sensor data costs ~1.7 pp against the emulated set. The 16×16 binning that fits one core
+throws away most of the 34×34 sensor's spatial detail, and published SNNs at full resolution
+reach ~99 %, so this number is bounded by the one-core input size, not by quantisation (the
+float/int gap stays ~0.1 pp). DVS128 Gesture was not run: tonic's download host returned
+"File not found" from this container on 2026-12-09.
+
 ## Commands
 
 ```

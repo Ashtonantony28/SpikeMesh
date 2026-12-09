@@ -9,6 +9,7 @@ A digital neuromorphic processor in SystemVerilog. Leaky integrate-and-fire neur
 | What | Result | Evidence |
 |---|---|---|
 | Trained SNN, 256→256→10, emulated N-MNIST (MNIST + saccade events, T=24) | 97.46% integer test accuracy (float 97.43%) | `train/README.md` |
+| Same SNN on real N-MNIST (tonic, binned 34×34 → 16×16, T=24) | 95.72% integer test accuracy (float 95.84%) | `train/README.md`, `train/results/real_nmnist.json` |
 | Torch integer model vs layer reference | identical spikes on all 10,000 test samples (reported by the training run; not stored as an artifact) | `train/README.md` |
 | Full chip RTL (2×2 mesh, Verilator) vs torch/golden, trained net | identical hidden + output spikes on 256 samples; 97.66% on those samples | `tests/system/perf.json`, `make test-system` (`-m slow` for all 256) |
 | Throughput at 100 MHz (projected from cycle counts) | ~1,500 samples/s, 3.77 synaptic ops/cycle, 665 µs per sample | `tests/system/perf.json` |
@@ -56,7 +57,7 @@ python -m train.train --help
 ## Not yet done (needs hardware or tools outside the cloud container)
 
 - Vivado build and board runs on the KV260 (`fpga/vivado/README.md` has the steps). The Tcl has never been executed.
-- Real N-MNIST and DVS128 Gesture (download hosts were blocked here; `train/data_real.py` is ready).
+- DVS128 Gesture (tonic's download host returned "File not found" on 2026-12-09; `train/data_real.py` is ready). Real N-MNIST is done (95.72%).
 - Live event-camera / webcam-emulator demo.
 - OpenLane / SKY130 GDS of one core.
 - Open audit items (medium/low) are listed in `docs/AUDIT-1.md`, including: sparse weight images need zeroed SRAM, the R-STDP eligibility memory has no reset value, and every spike sweeps all neurons of a core (about 2× throughput left on the table).

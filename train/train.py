@@ -75,6 +75,10 @@ def main(argv=None):
         from train.data_real import load_cached
         xtr, ytr = load_cached(a.real, "train", a.T)
         xte, yte = load_cached(a.real, "test", a.T)
+        # tonic stores samples grouped by class, so the tail-of-train validation split would be all
+        # one digit (and that digit missing from training). Shuffle once, seeded, before splitting.
+        perm = np.random.default_rng(a.seed).permutation(len(ytr))
+        xtr, ytr = xtr[perm], ytr[perm]
         dataset = f"real {a.real} (tonic, 16x16 binning) T={a.T}"
     else:
         xtr, ytr = emulated_nmnist("train", a.T, a.d, a.thr)
